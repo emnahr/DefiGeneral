@@ -1,0 +1,367 @@
+.room-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.room-shell__threshold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.room-shell__return {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.84rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface);
+  transition:
+    border-color 200ms ease,
+    background-color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.room-shell__return:hover {
+  border-color: var(--museum-accent);
+}
+
+.room-shell__coord {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--museum-text-muted);
+}
+
+.room-shell__entrance {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: var(--space-md);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background-color: var(--museum-surface);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  box-shadow: var(--museum-panel-shadow);
+  overflow: hidden;
+  transition:
+    background-color var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition);
+}
+
+.room-shell__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 65% 55% at 25% 0%,
+    var(--museum-ambient-glow),
+    transparent 70%
+  );
+}
+
+/* Spatial atmosphere differences across rooms within the same museum */
+.room-shell--past .room-shell__entrance {
+  border-top: 2px solid hsla(38, 45%, 60%, 0.45);
+  box-shadow: inset 0 24px 48px -36px hsla(38, 45%, 55%, 0.25);
+}
+
+.room-shell--future .room-shell__entrance {
+  border-top: 1px solid hsla(196, 45%, 68%, 0.45);
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 80% 0%,
+      hsla(196, 42%, 62%, 0.12),
+      transparent 70%
+    ),
+    var(--museum-surface);
+}
+
+.room-shell--archives .room-shell__entrance {
+  border-left: 3px solid var(--museum-accent);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 64px,
+    hsla(0, 0%, 100%, 0.015) 64px,
+    hsla(0, 0%, 100%, 0.015) 65px
+  );
+}
+
+.room-shell--exhibitions .room-shell__entrance {
+  border-style: dashed;
+  box-shadow: inset 0 0 60px -30px hsla(0, 0%, 0%, 0.9);
+}
+
+.room-shell__entrance-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.room-shell__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--museum-accent);
+}
+
+.room-shell__title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+}
+
+.room-shell__desc {
+  max-width: 58ch;
+  font-size: 1rem;
+  color: var(--museum-text);
+}
+
+.room-shell__atmosphere {
+  max-width: 58ch;
+  font-size: 0.9rem;
+  color: var(--museum-text-muted);
+}
+
+.room-shell__scroll-cue {
+  margin-top: 0.4rem;
+  padding: 0.48rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface-elevated);
+  color: var(--museum-accent);
+  transition: border-color 200ms ease;
+}
+
+.room-shell__scroll-cue:hover {
+  border-color: var(--museum-accent);
+}
+
+.room-shell__plaque {
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem;
+  background-color: color-mix(in srgb, var(--museum-bg) 55%, transparent);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.room-shell__plaque-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--museum-text-muted);
+}
+
+.room-shell__plaque-year {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--museum-accent);
+}
+
+.room-shell__plaque-era {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.room-shell__speculative {
+  margin-top: 0.35rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--museum-accent);
+  font-size: 0.82rem;
+  color: var(--museum-text-muted);
+}
+
+.room-shell__interior {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Shared bay styles for architectural placeholder spaces */
+.room-bays-heading {
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+}
+
+.room-bays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.room-bays-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.room-bay-alcove {
+  padding: 1.5rem;
+  background-color: var(--museum-surface);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 210px;
+  transition:
+    background-color var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.room-bay-alcove--arched {
+  border-radius: var(--museum-arch-radius) var(--museum-arch-radius)
+    var(--museum-frame-radius) var(--museum-frame-radius);
+}
+
+.room-bay-alcove--vault {
+  border-style: solid;
+  border-left-width: 3px;
+  border-left-color: var(--museum-accent);
+}
+
+.room-bay-alcove--veiled {
+  border-style: dashed;
+  background: radial-gradient(
+      circle at 50% 0%,
+      var(--museum-ambient-glow),
+      transparent 68%
+    ),
+    var(--museum-surface);
+}
+
+.room-bay-alcove__span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--museum-accent);
+}
+
+.room-bay-alcove__title {
+  font-size: 1.3rem;
+}
+
+.room-bay-alcove__note {
+  font-size: 0.9rem;
+  color: var(--museum-text-muted);
+  flex: 1;
+}
+
+.room-bay-alcove__status {
+  margin-top: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--museum-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--museum-text-muted);
+}
+
+/* Bottom Passage Corridor */
+.room-shell__corridor {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--museum-border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.room-shell__corridor-side {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.room-shell__corridor-side.is-right {
+  justify-content: flex-end;
+}
+
+.room-shell__passage-btn {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.15rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface);
+  transition: border-color 200ms ease;
+}
+
+.room-shell__passage-btn.is-right {
+  text-align: right;
+}
+
+.room-shell__passage-btn:hover {
+  border-color: var(--museum-accent);
+}
+
+.room-shell__passage-dir {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--museum-accent);
+}
+
+.room-shell__passage-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.room-shell__hall-anchor {
+  padding: 0.55rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  border: 1px solid var(--museum-accent);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-accent-soft);
+  transition: background-color 200ms ease;
+}
+
+.room-shell__hall-anchor:hover {
+  background-color: color-mix(in srgb, var(--museum-accent) 24%, transparent);
+}
+
+@media (max-width: 900px) {
+  .room-shell__entrance {
+    grid-template-columns: 1fr;
+  }
+
+  .room-bays-grid,
+  .room-bays-grid--two {
+    grid-template-columns: 1fr;
+  }
+
+  .room-shell__corridor {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .room-shell__corridor-side,
+  .room-shell__corridor-side.is-right {
+    justify-content: stretch;
+  }
+
+  .room-shell__passage-btn {
+    width: 100%;
+  }
+
+  .room-shell__passage-btn.is-right {
+    text-align: left;
+  }
+}

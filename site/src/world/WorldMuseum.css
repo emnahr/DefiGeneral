@@ -1,0 +1,263 @@
+.world-museum {
+  position: fixed;
+  inset: var(--header-height) 0 var(--timeline-height);
+  z-index: 3;
+  overflow: hidden;
+  background: #9aa5a4;
+}
+
+.world-museum canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.world-museum__hud {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.05rem 0.75rem;
+  min-width: 190px;
+  padding: 0.7rem 0.85rem;
+  color: #f4edda;
+  background: rgba(20, 25, 23, 0.82);
+  border: 1px solid rgba(236, 233, 214, 0.24);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.world-museum__hud strong {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.world-museum__hud span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.world-museum__era {
+  color: #d9c99a;
+}
+
+.world-museum__speculative {
+  grid-column: 1 / 3;
+  margin-top: 0.35rem;
+  color: #9ed4d2;
+  border-top: 1px solid rgba(236, 233, 214, 0.16);
+  padding-top: 0.35rem;
+}
+
+.world-museum__controls {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(236, 233, 214, 0.18);
+  background: rgba(20, 25, 23, 0.72);
+  color: #f4edda;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.world-museum__enter {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  padding: 0.72rem 1rem;
+  background: #e8dfc8;
+  color: #263331;
+  border: 1px solid #263331;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.world-museum__sound {
+  position: absolute;
+  right: 1.25rem;
+  top: 1rem;
+  z-index: 2;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(236, 233, 214, 0.24);
+  background: rgba(20, 25, 23, 0.82);
+  color: #f4edda;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.world-museum__sound.is-enabled {
+  border-color: #9ed4d2;
+  color: #bfe8e5;
+}
+
+.world-museum__companion {
+  position: absolute;
+  left: 1.25rem;
+  top: 7.5rem;
+  width: min(300px, calc(100% - 2.5rem));
+  padding: 1.1rem;
+  background: rgba(25, 29, 27, 0.92);
+  border: 1px solid rgba(236, 233, 214, 0.22);
+  color: #f4edda;
+  backdrop-filter: blur(16px);
+}
+
+.world-museum__companion button {
+  position: absolute;
+  right: 0.55rem;
+  top: 0.45rem;
+}
+
+.world-museum__companion p:first-of-type {
+  color: #d8c58f;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.world-museum__companion h2 {
+  margin: 0.35rem 0 0.55rem;
+}
+
+.world-museum__mobile-controls {
+  display: none;
+}
+
+.world-museum__loading {
+  position: fixed;
+  inset: var(--header-height) 0 var(--timeline-height);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: #1c2422;
+  color: #f4edda;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.world-museum__panel {
+  position: absolute;
+  right: 1.25rem;
+  top: 1rem;
+  width: min(330px, calc(100% - 2.5rem));
+  padding: 1.2rem;
+  background: rgba(25, 29, 27, 0.92);
+  border: 1px solid rgba(236, 233, 214, 0.22);
+  color: #f4edda;
+  backdrop-filter: blur(16px);
+}
+
+.world-museum__panel button {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  font-size: 1.25rem;
+}
+
+.world-museum__panel p:first-of-type {
+  margin-bottom: 0.35rem;
+  color: #d8c58f;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.world-museum__panel h2 {
+  margin-bottom: 0.55rem;
+  font-size: 1.25rem;
+}
+
+.world-museum__panel p:last-child {
+  color: #cbd1cc;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .world-museum__controls {
+    display: none;
+  }
+
+  .world-museum__hud {
+    min-width: 150px;
+  }
+
+  .world-museum__mobile-controls {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.8rem;
+    display: grid;
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(2, 42px);
+    gap: 0.35rem;
+  }
+
+  .world-museum__mobile-controls button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(236, 233, 214, 0.24);
+    background: rgba(20, 25, 23, 0.78);
+    color: #f4edda;
+    border-radius: 50%;
+    touch-action: none;
+  }
+
+  .world-museum__mobile-controls button:nth-child(1) {
+    grid-column: 2;
+  }
+
+  .world-museum__mobile-controls button:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .world-museum__mobile-controls button:nth-child(3) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .world-museum__mobile-controls button:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .world-museum__mobile-controls button:nth-child(5) {
+    position: absolute;
+    right: -142px;
+    bottom: 0;
+  }
+
+  .world-museum__mobile-controls button:nth-child(6) {
+    position: absolute;
+    right: -96px;
+    bottom: 0;
+  }
+
+  .world-museum__enter {
+    right: 0.8rem;
+    bottom: 0.8rem;
+  }
+}

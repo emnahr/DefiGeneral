@@ -1,0 +1,43 @@
+.archives-section__catalog {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.archives-section__item {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--museum-border);
+  background: var(--museum-surface);
+}
+
+.archives-section__item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 1px solid var(--museum-border);
+}
+
+.archives-section__item span {
+  color: var(--museum-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.archives-section__item h3 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+.archives-section__item p {
+  color: var(--museum-text-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .archives-section__item {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,253 @@
+.time-machine--paper {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: #f5dfbd;
+}
+
+.time-machine__readout {
+  position: absolute;
+  top: 4.7rem;
+  left: 1.15rem;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.1rem 0.7rem;
+  max-width: min(250px, calc(100vw - 2rem));
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(111, 84, 65, 0.42);
+  border-radius: 3px 7px 4px 6px;
+  background: rgba(251, 241, 218, 0.91);
+  color: #5f5145;
+  box-shadow: 0 5px 12px rgba(71, 57, 44, 0.2);
+  pointer-events: none;
+  transform: rotate(-1deg);
+}
+
+.time-machine__readout > p {
+  grid-column: 1 / 3;
+  color: #806955;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.time-machine__readout > strong {
+  color: #815d47;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.time-machine__readout > span {
+  max-width: 135px;
+  color: #75876c;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.25;
+}
+
+.time-machine__readout > span.is-speculative {
+  color: #527d84;
+}
+
+.time-machine__legacy-link,
+.central-hall__return-to-machine {
+  position: fixed;
+  right: 1rem;
+  bottom: 6.15rem;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 230px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(111, 84, 65, 0.4);
+  border-radius: 4px 7px 4px 6px;
+  background: rgba(251, 241, 218, 0.92);
+  box-shadow: 0 4px 10px rgba(71, 57, 44, 0.18);
+  color: #695747;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  line-height: 1.3;
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.time-machine__legacy-link:hover,
+.central-hall__return-to-machine:hover {
+  background: #fff5dc;
+  transform: translateY(-2px) rotate(1deg);
+}
+
+.central-hall__return-to-machine {
+  top: 4.4rem;
+  bottom: auto;
+}
+
+.time-machine__discovery {
+  position: absolute;
+  z-index: 6;
+  width: min(290px, calc(100vw - 2rem));
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid rgba(111, 84, 65, 0.5);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 24px,
+      rgba(124, 101, 80, 0.08) 25px
+    ),
+    #fbf0d7;
+  box-shadow: 5px 8px 0 rgba(131, 104, 78, 0.15), 0 10px 24px rgba(67, 55, 45, 0.24);
+  color: #5f5145;
+  animation: paper-note-arrive 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.time-machine__discovery--building {
+  top: 30%;
+  right: clamp(1rem, 5vw, 5rem);
+  transform: rotate(1deg);
+}
+
+.time-machine__discovery--vehicle {
+  bottom: 7.6rem;
+  left: clamp(1rem, 7vw, 7rem);
+  border-radius: 3px 15px 3px 12px;
+  transform: rotate(-1deg);
+}
+
+.time-machine__discovery-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid rgba(111, 84, 65, 0.28);
+  border-radius: 50%;
+  color: #765d4b;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.time-machine__discovery-close:hover {
+  background: rgba(197, 138, 103, 0.13);
+}
+
+.time-machine__discovery-date {
+  max-width: 85%;
+  margin-bottom: 0.45rem;
+  color: #8c765f;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.time-machine__discovery h2 {
+  margin-bottom: 0.35rem;
+  color: #815d47;
+  font-size: 1.22rem;
+}
+
+.time-machine__discovery > p:last-child {
+  max-width: 36ch;
+  color: #685b4f;
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.time-machine__flight-note {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  z-index: 6;
+  max-width: min(300px, calc(100vw - 2rem));
+  padding: 0.55rem 0.9rem;
+  border: 1px dashed rgba(111, 84, 65, 0.55);
+  border-radius: 50%;
+  background: rgba(251, 241, 218, 0.86);
+  color: #6b594a;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+  box-shadow: 0 4px 9px rgba(71, 57, 44, 0.16);
+  transform: translateX(-50%);
+  animation: sky-note 5.2s ease both;
+}
+
+@keyframes paper-note-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-note {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) rotate(-2deg);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) rotate(2deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .time-machine__readout {
+    top: 4.2rem;
+    left: 0.65rem;
+    max-width: min(225px, calc(100vw - 1.3rem));
+    padding: 0.45rem 0.6rem;
+  }
+
+  .time-machine__legacy-link {
+    right: 0.65rem;
+    bottom: 6rem;
+    max-width: 150px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.55rem;
+  }
+
+  .time-machine__discovery--building {
+    top: auto;
+    right: 0.65rem;
+    bottom: 7rem;
+  }
+
+  .time-machine__discovery--vehicle {
+    bottom: 7rem;
+    left: 0.65rem;
+  }
+
+  .central-hall__return-to-machine {
+    top: 4.2rem;
+    right: 0.65rem;
+    bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-machine__discovery,
+  .time-machine__flight-note {
+    animation-duration: 1ms;
+  }
+}

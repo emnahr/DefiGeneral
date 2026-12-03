@@ -1,0 +1,521 @@
+.central-hall {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* --- Act I: Entrance Rotunda --- */
+
+.hall-rotunda {
+  position: relative;
+  min-height: calc(100vh - var(--header-height) - var(--timeline-height) - 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  box-shadow: var(--museum-panel-shadow);
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      var(--museum-oculus-glow),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 90% 40% at 50% 100%,
+      var(--museum-display-lumen),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--museum-surface-elevated) 65%, transparent) 0%,
+      var(--museum-surface) 100%
+    );
+  overflow: hidden;
+  transition:
+    background var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition);
+}
+
+.hall-rotunda__oculus {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 85%);
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--museum-oculus-glow) 0%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.hall-rotunda__pilasters {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(0.75rem, 2.5vw, 2.25rem);
+  pointer-events: none;
+}
+
+.hall-rotunda__pilasters span {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--museum-border) 22%,
+    var(--museum-border) 78%,
+    transparent 100%
+  );
+  opacity: calc(var(--museum-pilaster-opacity) * 4);
+  transition: opacity var(--era-transition);
+}
+
+.hall-rotunda__astrolabe {
+  position: absolute;
+  width: min(520px, 92vw);
+  height: auto;
+  color: var(--museum-accent);
+  opacity: var(--museum-astrolabe-opacity);
+  transform: scale(var(--museum-astrolabe-scale)) rotate(var(--museum-ornament-rotation));
+  pointer-events: none;
+  transition:
+    color var(--era-transition),
+    opacity var(--era-transition),
+    transform var(--era-transition);
+}
+
+.hall-rotunda__content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  animation: hall-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hall-rotunda__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: var(--museum-mono-tracking);
+  text-transform: uppercase;
+  color: var(--museum-accent);
+  transition:
+    color var(--era-transition),
+    letter-spacing var(--era-transition);
+}
+
+.hall-rotunda__title {
+  font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+  font-weight: var(--museum-display-weight);
+  line-height: 1.08;
+  letter-spacing: var(--museum-letter-spacing-display);
+}
+
+.hall-rotunda__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  color: var(--museum-text);
+  opacity: 0.9;
+}
+
+.hall-rotunda__rule {
+  width: var(--museum-rule-width);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--museum-accent),
+    transparent
+  );
+  margin: 0.25rem 0;
+  transition:
+    width var(--era-transition),
+    background var(--era-transition);
+}
+
+.hall-rotunda__intro {
+  max-width: 58ch;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--museum-text-muted);
+}
+
+.hall-rotunda__actions {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+}
+
+.hall-rotunda__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.68rem 1.3rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid var(--museum-accent);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-accent-soft);
+  color: var(--museum-text);
+  transition:
+    background-color 220ms ease,
+    border-color var(--era-transition),
+    border-radius var(--era-transition),
+    transform 220ms ease;
+}
+
+.hall-rotunda__cue:hover {
+  background-color: color-mix(in srgb, var(--museum-accent) 24%, transparent);
+  transform: translateY(-1px);
+}
+
+.hall-rotunda__cue-arrow {
+  color: var(--museum-accent);
+}
+
+.hall-rotunda__plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.45rem 0.85rem;
+  border-left: 1px solid var(--museum-border);
+}
+
+.hall-rotunda__plaque-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--museum-text-muted);
+}
+
+.hall-rotunda__plaque-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--museum-text);
+}
+
+.hall-rotunda__speculative {
+  max-width: 52ch;
+  font-size: 0.84rem;
+  color: var(--museum-text-muted);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: color-mix(in srgb, var(--museum-bg) 55%, transparent);
+}
+
+/* --- Shared Section Headers --- */
+
+.hall-section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--museum-accent);
+  margin-bottom: 0.4rem;
+  transition: color var(--era-transition);
+}
+
+.hall-section-heading {
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+}
+
+/* --- Act II: Temporal Axis & Mascot Alcove --- */
+
+.hall-alcove {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hall-alcove__layout {
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.hall-axis-panel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-md);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  background-color: var(--museum-surface);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  transition:
+    background-color var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.hall-axis-panel__wing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hall-axis-panel__span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--museum-accent);
+}
+
+.hall-axis-panel__title {
+  font-size: 1.35rem;
+}
+
+.hall-axis-panel__body {
+  font-size: 0.92rem;
+  color: var(--museum-text-muted);
+  line-height: 1.65;
+}
+
+.hall-axis-panel__meridian {
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--museum-border) 20%,
+    var(--museum-border) 80%,
+    transparent
+  );
+}
+
+/* --- Act III: Gallery Portals & Adjacent Corridor --- */
+
+.hall-wings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.hall-wings__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hall-wings__lead {
+  color: var(--museum-text-muted);
+  max-width: 60ch;
+}
+
+.hall-portals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.hall-portal {
+  text-align: left;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.5rem, 3vw, 2rem) 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background:
+    radial-gradient(
+      ellipse 85% 45% at 50% 0%,
+      var(--museum-ambient-glow),
+      transparent 70%
+    ),
+    var(--museum-surface);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-arch-radius) var(--museum-arch-radius)
+    var(--museum-frame-radius) var(--museum-frame-radius);
+  box-shadow: inset 0 18px 36px -28px hsla(0, 0%, 0%, 0.75);
+  transition:
+    border-color 240ms ease,
+    transform 240ms ease,
+    background-color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.hall-portal:hover {
+  border-color: var(--museum-accent);
+  transform: translateY(-2px);
+}
+
+.hall-portal__lintel {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--museum-accent);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--museum-border);
+}
+
+.hall-portal__title {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 600;
+}
+
+.hall-portal__subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--museum-text-muted);
+}
+
+.hall-portal__desc {
+  font-size: 0.94rem;
+  color: var(--museum-text-muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.hall-portal__enter {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--museum-accent);
+}
+
+/* Adjacent Corridor Bays */
+
+.hall-corridor {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface);
+  overflow: hidden;
+  transition:
+    background-color var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.hall-bay {
+  text-align: left;
+  padding: 1.2rem 1.4rem;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--museum-border);
+  transition: background-color 200ms ease;
+}
+
+.hall-bay:last-child {
+  border-bottom: none;
+}
+
+.hall-bay:hover {
+  background-color: var(--museum-surface-elevated);
+}
+
+.hall-bay__code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--museum-accent);
+}
+
+.hall-bay__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hall-bay__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.hall-bay__desc {
+  font-size: 0.88rem;
+  color: var(--museum-text-muted);
+}
+
+.hall-bay__action {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--museum-accent);
+  white-space: nowrap;
+}
+
+.hall-wings__closing {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--museum-text-muted);
+}
+
+@keyframes hall-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hall-alcove__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hall-axis-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .hall-axis-panel__meridian {
+    width: 100%;
+    height: 1px;
+  }
+
+  .hall-portals {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hall-rotunda__plaque {
+    border-left: none;
+    border-top: 1px solid var(--museum-border);
+    padding: 0.6rem 0 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hall-bay {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-rotunda__content {
+    animation: none;
+  }
+}

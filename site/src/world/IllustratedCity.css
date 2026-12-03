@@ -1,0 +1,372 @@
+.paper-city {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f5dfbd;
+  isolation: isolate;
+}
+
+.paper-city__art,
+.paper-city__evolution,
+.paper-city__motion,
+.paper-city__hotspots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-city__art > svg,
+.paper-city__evolution,
+.paper-city__motion,
+.paper-city__hotspots {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-city__art {
+  z-index: 0;
+}
+
+.paper-city__art #sky stop,
+.paper-city__art #river stop {
+  transition: stop-color 1400ms ease;
+}
+
+.paper-city__art #paper-texture {
+  transition: opacity 1400ms ease;
+}
+
+.paper-city__art .paper-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: paper-tree-sway 6s ease-in-out infinite alternate;
+}
+
+.paper-city__art .paper-tree:nth-of-type(3n) {
+  animation-delay: -2.4s;
+}
+
+.paper-city__art #cloud-drift-one,
+.paper-city__art #cloud-drift-two,
+.paper-city__art #cloud-drift-three {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: paper-cloud-drift 54s ease-in-out infinite alternate;
+}
+
+.paper-city__art #cloud-drift-two {
+  animation-delay: -19s;
+}
+
+.paper-city__art #cloud-drift-three {
+  animation-delay: -36s;
+}
+
+.paper-city[data-era='early'] .paper-city__art #sky stop:first-of-type {
+  stop-color: #fae7c7;
+}
+
+.paper-city[data-era='growth'] .paper-city__art #sky stop:first-of-type {
+  stop-color: #dce8df;
+}
+
+.paper-city[data-era='present'] .paper-city__art #sky stop:first-of-type {
+  stop-color: #d6e5e4;
+}
+
+.paper-city[data-era='possible'] .paper-city__art #sky stop:first-of-type {
+  stop-color: #d2e7e8;
+}
+
+.paper-city[data-era='early'] .paper-city__art #river stop:first-of-type {
+  stop-color: #789fa8;
+}
+
+.paper-city[data-era='growth'] .paper-city__art #river stop:first-of-type {
+  stop-color: #79aeb9;
+}
+
+.paper-city[data-era='present'] .paper-city__art #river stop:first-of-type {
+  stop-color: #72aab2;
+}
+
+.paper-city[data-era='possible'] .paper-city__art #river stop:first-of-type {
+  stop-color: #70b1b8;
+}
+
+.paper-city[data-era='possible'] .paper-city__art #paper-texture {
+  opacity: 0.13;
+}
+
+.paper-city__evolution {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paper-city__new-building {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: paper-building-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.paper-city__new-building--terraces {
+  animation-delay: 80ms;
+}
+
+.paper-city__rooftop-greenery {
+  animation: paper-greenery-bloom 850ms ease-out both;
+}
+
+.paper-city__future-buildings {
+  animation: paper-building-rise 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.paper-city__sky-bridges {
+  animation: paper-trace-in 1400ms ease-out both;
+}
+
+.paper-city__motion {
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.paper-city__airplane {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+  transform: translate(780px, 185px);
+  transform-box: view-box;
+  animation: paper-airplane-pass 42s linear infinite;
+}
+
+.paper-city__airplane:hover path:first-child,
+.paper-city__airplane:focus-visible path:first-child {
+  filter: drop-shadow(0 0 7px rgba(255, 246, 215, 0.95));
+}
+
+.paper-city__airplane:focus-visible path:first-child {
+  stroke: #fff3d4;
+  stroke-width: 6;
+}
+
+.paper-city__airplane.is-boosted {
+  animation-duration: 4.4s;
+}
+
+.paper-city__bird-flock {
+  animation: paper-bird-flit 19s ease-in-out infinite;
+}
+
+.paper-city__moving-car {
+  animation: paper-car-drive 30s linear infinite;
+}
+
+.paper-city__moving-bus {
+  animation: paper-bus-drive 43s linear infinite;
+  animation-delay: -18s;
+}
+
+.paper-city__autonomous-pod {
+  animation: paper-pod-drive 36s linear infinite;
+}
+
+.paper-city__flight-spark {
+  fill: #f8e6b9;
+  fill-opacity: 0.7;
+  stroke: #bb8360;
+  stroke-width: 4;
+  animation: paper-spark 650ms ease-out 5;
+}
+
+.paper-city[data-era='growth'] .paper-city__moving-car {
+  filter: hue-rotate(-8deg) saturate(0.9);
+}
+
+.paper-city[data-era='present'] .paper-city__moving-car,
+.paper-city[data-era='possible'] .paper-city__moving-car {
+  filter: hue-rotate(35deg) saturate(0.76);
+}
+
+.paper-city[data-era='possible'] .paper-city__moving-bus {
+  filter: hue-rotate(28deg) saturate(0.86);
+}
+
+.paper-city__hotspots {
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.paper-city__hotspot {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+}
+
+.paper-city__hotspot-hit {
+  fill: rgba(0, 0, 0, 0.001);
+  pointer-events: all;
+}
+
+.paper-city__hotspot-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 4;
+  stroke-dasharray: 4 8;
+  pointer-events: none;
+  transition:
+    stroke 180ms ease,
+    stroke-width 180ms ease;
+}
+
+.paper-city__hotspot:hover .paper-city__hotspot-ring,
+.paper-city__hotspot:focus-visible .paper-city__hotspot-ring {
+  stroke: #fff3d4;
+  stroke-width: 5;
+  filter: drop-shadow(0 2px 3px rgba(67, 55, 45, 0.65));
+}
+
+.paper-city__hotspot:focus-visible .paper-city__hotspot-ring {
+  stroke-dasharray: 2 4;
+}
+
+@keyframes paper-tree-sway {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+
+@keyframes paper-cloud-drift {
+  from {
+    transform: translate(-8px, 2px);
+  }
+  to {
+    transform: translate(26px, -3px);
+  }
+}
+
+@keyframes paper-building-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes paper-greenery-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes paper-trace-in {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 60;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes paper-airplane-pass {
+  from {
+    transform: translate(520px, 285px) rotate(-2deg);
+  }
+  to {
+    transform: translate(1200px, 220px) rotate(-2deg);
+  }
+}
+
+@keyframes paper-bird-flit {
+  0%,
+  100% {
+    transform: translate(940px, 206px) rotate(0);
+  }
+  50% {
+    transform: translate(1080px, 176px) rotate(-4deg);
+  }
+}
+
+@keyframes paper-car-drive {
+  from {
+    transform: translate(-110px, 770px);
+  }
+  to {
+    transform: translate(1710px, 730px);
+  }
+}
+
+@keyframes paper-bus-drive {
+  from {
+    transform: translate(1700px, 804px);
+  }
+  to {
+    transform: translate(-130px, 780px);
+  }
+}
+
+@keyframes paper-pod-drive {
+  from {
+    transform: translate(-120px, 708px);
+  }
+  to {
+    transform: translate(1720px, 688px);
+  }
+}
+
+@keyframes paper-spark {
+  0% {
+    opacity: 0;
+    r: 8px;
+  }
+  40% {
+    opacity: 0.85;
+    r: 27px;
+  }
+  100% {
+    opacity: 0;
+    r: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-city__art .paper-tree,
+  .paper-city__art #cloud-drift-one,
+  .paper-city__art #cloud-drift-two,
+  .paper-city__art #cloud-drift-three,
+  .paper-city__airplane,
+  .paper-city__bird-flock,
+  .paper-city__moving-car,
+  .paper-city__moving-bus,
+  .paper-city__autonomous-pod,
+  .paper-city__flight-spark,
+  .paper-city__new-building,
+  .paper-city__rooftop-greenery,
+  .paper-city__future-buildings,
+  .paper-city__sky-bridges {
+    animation: none;
+  }
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .paper-city__art #foreground-layer,
+  .paper-city__hotspot--vehicle {
+    transform: translateY(-42px);
+  }
+}

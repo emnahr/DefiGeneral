@@ -1,0 +1,220 @@
+.exhibit-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) 1fr;
+  gap: var(--space-md);
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  background-color: var(--museum-surface);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  box-shadow: var(--museum-panel-shadow);
+  transition:
+    border-color 220ms ease,
+    background-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition);
+}
+
+.exhibit-card.is-year-match {
+  border-color: var(--museum-accent);
+  background-color: var(--museum-surface-elevated);
+}
+
+.exhibit-card__media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.exhibit-card__img {
+  width: 100%;
+  aspect-ratio: 420 / 260;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-bg);
+}
+
+.exhibit-card__caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--museum-text-muted);
+}
+
+.exhibit-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.exhibit-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.exhibit-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exhibit-card__year-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid var(--museum-accent);
+  border-radius: var(--museum-frame-radius);
+  color: var(--museum-accent);
+  background-color: var(--museum-accent-soft);
+  transition: background-color 180ms ease;
+}
+
+.exhibit-card__year-btn:hover {
+  background-color: color-mix(in srgb, var(--museum-accent) 24%, transparent);
+}
+
+.exhibit-card__category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--museum-text-muted);
+}
+
+.exhibit-card__active-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  color: var(--museum-text);
+}
+
+.exhibit-card__title {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  overflow-wrap: break-word;
+}
+
+.exhibit-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 0.85rem;
+}
+
+.exhibit-card__block--fact {
+  border-left: 2px solid var(--museum-accent);
+}
+
+.exhibit-card__block--context {
+  border-left: 1px dashed var(--museum-border);
+}
+
+.exhibit-card__block-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: var(--museum-mono-tracking);
+  text-transform: uppercase;
+  color: var(--museum-accent);
+}
+
+.exhibit-card__block--context .exhibit-card__block-label {
+  color: var(--museum-text-muted);
+}
+
+.exhibit-card__text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--museum-text);
+}
+
+.exhibit-card__context {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--museum-text-muted);
+  font-style: italic;
+}
+
+.exhibit-card__footer {
+  margin-top: 0.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--museum-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.exhibit-card__source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.exhibit-card__source-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--museum-text-muted);
+}
+
+.exhibit-card__source-text {
+  font-size: 0.82rem;
+  color: var(--museum-text-muted);
+}
+
+.exhibit-card__interactive {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.exhibit-card__detail-toggle {
+  padding: 0.36rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface-elevated);
+  color: var(--museum-accent);
+  transition: border-color 180ms ease;
+}
+
+.exhibit-card__detail-toggle:hover {
+  border-color: var(--museum-accent);
+}
+
+.exhibit-card__detail-drawer {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: color-mix(in srgb, var(--museum-bg) 55%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.exhibit-card__detail-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.exhibit-card__detail-summary {
+  font-size: 0.88rem;
+  color: var(--museum-text-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .exhibit-card {
+    grid-template-columns: 1fr;
+  }
+}

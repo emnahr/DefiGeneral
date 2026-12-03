@@ -1,0 +1,116 @@
+.future-gallery__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.future-gallery__disclaimer {
+  padding: 0.85rem 1.05rem;
+  border: 1px dashed var(--museum-accent);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-accent-soft);
+  font-size: 0.92rem;
+  color: var(--museum-text);
+  line-height: 1.55;
+}
+
+.future-gallery__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.future-gallery__filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.future-gallery__filter-btn {
+  padding: 0.34rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  border: 1px dashed var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface);
+  color: var(--museum-text-muted);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    border-radius var(--era-transition);
+}
+
+.future-gallery__filter-btn:hover {
+  color: var(--museum-text);
+  border-color: var(--museum-accent);
+}
+
+.future-gallery__filter-btn.is-active {
+  color: var(--museum-accent);
+  background-color: var(--museum-accent-soft);
+  border-color: var(--museum-accent);
+}
+
+.future-gallery__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.future-period-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--museum-border);
+}
+
+.future-period-group__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.future-period-group__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--museum-accent);
+}
+
+.future-period-group.is-active-period .future-period-group__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.future-period-group__branch-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--museum-text-muted);
+}
+
+.future-period-group__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.future-period-group__grid.is-branching {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.future-gallery__empty {
+  padding: 1.5rem;
+  border: 1px dashed var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  color: var(--museum-text-muted);
+}
+
+@media (max-width: 900px) {
+  .future-period-group__grid.is-branching {
+    grid-template-columns: 1fr;
+  }
+}

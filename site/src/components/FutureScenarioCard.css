@@ -1,0 +1,178 @@
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  background:
+    radial-gradient(
+      ellipse 85% 45% at 50% 0%,
+      var(--museum-display-lumen),
+      transparent 72%
+    ),
+    var(--museum-surface);
+  border: 1px dashed var(--museum-border);
+  border-radius: var(--museum-arch-radius) var(--museum-arch-radius)
+    var(--museum-frame-radius) var(--museum-frame-radius);
+  box-shadow: var(--museum-panel-shadow);
+  transition:
+    border-color 220ms ease,
+    background-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition);
+}
+
+.scenario-card.is-period-active {
+  border-color: var(--museum-accent);
+  background-color: var(--museum-surface-elevated);
+}
+
+.scenario-card__header-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.scenario-card__speculative-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border: 1px dashed var(--museum-accent);
+  border-radius: var(--museum-frame-radius);
+  color: var(--museum-accent);
+  background-color: var(--museum-accent-soft);
+}
+
+.scenario-card__branch-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--museum-text-muted);
+}
+
+.scenario-card__media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scenario-card__img {
+  width: 100%;
+  aspect-ratio: 420 / 260;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-bg);
+}
+
+.scenario-card__caption {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--museum-text-muted);
+}
+
+.scenario-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scenario-card__period-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.22rem 0.58rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: color-mix(in srgb, var(--museum-bg) 60%, transparent);
+  color: var(--museum-accent);
+  transition: border-color 180ms ease;
+}
+
+.scenario-card__period-btn:hover {
+  border-color: var(--museum-accent);
+}
+
+.scenario-card__category {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--museum-text-muted);
+}
+
+.scenario-card__title {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  overflow-wrap: break-word;
+}
+
+.scenario-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 0.85rem;
+  border-left: 1px dashed var(--museum-border);
+}
+
+.scenario-card__block--impact {
+  border-left: 2px solid var(--museum-accent);
+}
+
+.scenario-card__block-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: var(--museum-mono-tracking);
+  text-transform: uppercase;
+  color: var(--museum-accent);
+}
+
+.scenario-card__text {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--museum-text);
+}
+
+.scenario-card__impact {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--museum-text-muted);
+}
+
+.scenario-card__assumptions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--museum-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.scenario-card__assumptions-toggle {
+  padding: 0.34rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  background-color: var(--museum-surface-elevated);
+  color: var(--museum-accent);
+  transition: border-color 180ms ease;
+}
+
+.scenario-card__assumptions-toggle:hover {
+  border-color: var(--museum-accent);
+}
+
+.scenario-card__assumptions-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--museum-text-muted);
+  line-height: 1.5;
+}

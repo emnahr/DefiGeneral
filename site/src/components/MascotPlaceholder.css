@@ -1,0 +1,118 @@
+.mascot-plinth {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.35rem 1.4rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--museum-surface-elevated) 82%, transparent),
+    var(--museum-surface)
+  );
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  box-shadow: var(--museum-panel-shadow);
+  position: relative;
+  transition:
+    background-color var(--era-transition),
+    border-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition);
+}
+
+.mascot-plinth::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--museum-surface-sheen);
+}
+
+.mascot-plinth__figure {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  color: var(--museum-accent);
+  border: 1px solid var(--museum-border);
+  border-radius: 50%;
+  background-color: var(--museum-accent-soft);
+  transition:
+    color var(--era-transition),
+    background-color var(--era-transition),
+    border-color var(--era-transition);
+}
+
+.mascot-plinth__svg {
+  width: 44px;
+  height: 44px;
+  animation: sentinel-breathe 6s ease-in-out infinite;
+}
+
+.mascot-plinth__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mascot-plinth__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--museum-text-muted);
+}
+
+.mascot-plinth__name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.mascot-plinth__toggle {
+  margin-top: 0.25rem;
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--museum-accent);
+  border: 1px solid var(--museum-border);
+  border-radius: var(--museum-frame-radius);
+  transition:
+    border-color 200ms ease,
+    color var(--era-transition),
+    border-radius var(--era-transition);
+}
+
+.mascot-plinth__toggle:hover {
+  border-color: var(--museum-accent);
+}
+
+.mascot-plinth__whisper {
+  margin-top: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--museum-border);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--museum-text-muted);
+}
+
+@keyframes sentinel-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-plinth__svg {
+    animation: none;
+  }
+}
